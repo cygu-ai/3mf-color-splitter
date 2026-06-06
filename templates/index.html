@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3MF Color Splitter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 3MF Color Splitter</h1>
+            <p>Split multi-color 3MF files into individual color files</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="section upload-section">
+                <h2>Upload 3MF File</h2>
+                
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path>
+                    </svg>
+                    <p>Drag and drop your .3mf file here</p>
+                    <p class="upload-hint">or</p>
+                    <input type="file" id="fileInput" accept=".3mf" style="display:none;">
+                    <button id="selectBtn" class="btn btn-primary">Select File</button>
+                </div>
+
+                <div id="fileInfo" class="file-info hidden">
+                    <p>Selected: <strong id="fileName"></strong></p>
+                    <p>Size: <strong id="fileSize"></strong></p>
+                    <button id="uploadBtn" class="btn btn-success">Upload & Split</button>
+                    <button id="clearBtn" class="btn btn-secondary">Clear</button>
+                </div>
+
+                <div id="uploadProgress" class="progress hidden">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </section>
+
+            <!-- Status Section -->
+            <section class="section status-section hidden" id="statusSection">
+                <h2>Processing Status</h2>
+                <div id="statusContent" class="status-content">
+                    <div class="spinner"></div>
+                    <p id="statusText">Processing your file...</p>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="section results-section hidden" id="resultsSection">
+                <h2>Results</h2>
+                
+                <div id="resultsContent" class="results-content">
+                    <p id="resultsSummary" class="summary"></p>
+                    
+                    <div id="colorFiles" class="color-files">
+                        <!-- Files will be listed here -->
+                    </div>
+                    
+                    <button id="downloadAllBtn" class="btn btn-success">Download All Files</button>
+                    <button id="newFileBtn" class="btn btn-primary">Process Another File</button>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="section error-section hidden" id="errorSection">
+                <h2>Error</h2>
+                <div id="errorContent" class="error-content">
+                    <p id="errorMessage"></p>
+                    <button id="errorRetryBtn" class="btn btn-primary">Try Again</button>
+                </div>
+            </section>
+
+            <!-- Jobs History -->
+            <section class="section history-section">
+                <h2>Previous Jobs</h2>
+                <div id="jobsList" class="jobs-list">
+                    <p class="loading">Loading jobs...</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>3MF Color Splitter v1.0 | Powered by Docker</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
